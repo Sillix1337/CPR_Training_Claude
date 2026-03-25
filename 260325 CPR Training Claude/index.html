@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CPR-Training</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── SCREEN: Level-Map ── -->
+  <div id="s-map" class="screen active">
+    <div class="page-header">
+      <h1>CPR-Training</h1>
+      <p>Lerne Herzdruckmassage Schritt für Schritt</p>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-label">
+        <span>Gesamtfortschritt</span>
+        <span id="prog-txt">0 / 3 Level</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="prog-fill"></div>
+      </div>
+    </div>
+
+    <div class="lvl-grid" id="lvl-grid"></div>
+
+    <div class="tip-box">
+      Drücke <strong>Leertaste</strong> zum Komprimieren — oder tippe auf den Button im Level.
+    </div>
+  </div>
+
+  <!-- ── SCREEN: Level-Intro ── -->
+  <div id="s-intro" class="screen">
+    <div class="card">
+      <div class="intro-tag" id="intro-tag"></div>
+      <h2 id="intro-title"></h2>
+      <p class="intro-desc" id="intro-text"></p>
+      <div class="tip-box" id="intro-goal"></div>
+      <div class="btn-row">
+        <button class="btn" onclick="Game.showMap()">&#8592; Zurück</button>
+        <button class="btn primary" onclick="Game.startLevel()">Level starten</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SCREEN: Gameplay ── -->
+  <div id="s-game" class="screen">
+    <div class="level-header">
+      <button class="lh-back" onclick="Game.confirmQuit()">&#8592;</button>
+      <div class="lh-info">
+        <div class="lh-title" id="g-title"></div>
+        <div class="lh-sub" id="g-sub"></div>
+      </div>
+      <div class="lh-timer" id="g-timer">30</div>
+    </div>
+
+    <div class="stat-row">
+      <div class="stat"><div class="stat-l">Score</div><div class="stat-v" id="g-score">0</div></div>
+      <div class="stat"><div class="stat-l">Tempo</div><div class="stat-v" id="g-bpm">–</div></div>
+      <div class="stat"><div class="stat-l">Tiefe</div><div class="stat-v" id="g-depth-s">–</div></div>
+    </div>
+
+    <div class="rhythm-guide" id="rhythm-dots"></div>
+
+    <div class="beat-area">
+      <canvas id="ekgc"></canvas>
+      <div class="beat-pulse" id="beat-pulse">Herz</div>
+    </div>
+
+    <div class="depth-wrap">
+      <div class="depth-label">Drucktiefe</div>
+      <div class="depth-track">
+        <div class="depth-fill" id="d-fill"></div>
+      </div>
+      <div class="depth-val" id="d-val">0 cm</div>
+    </div>
+
+    <div class="feedback" id="g-fb">Bereit…</div>
+
+    <button class="press-btn" id="press-btn"
+      onmousedown="Game.onDown()"
+      onmouseup="Game.onUp()"
+      ontouchstart="Game.onDown(event)"
+      ontouchend="Game.onUp(event)">
+      Komprimieren
+      <span class="press-hint">Leertaste oder hier drücken</span>
+    </button>
+  </div>
+
+  <!-- ── SCREEN: Result ── -->
+  <div id="s-result" class="screen">
+    <div class="card result-card">
+      <h2 id="r-title">Level abgeschlossen</h2>
+      <div class="result-stars" id="r-stars"></div>
+      <div class="result-grid">
+        <div class="r-item"><div class="r-label">Score</div><div class="r-val" id="r-score">–</div></div>
+        <div class="r-item"><div class="r-label">Ø Tempo</div><div class="r-val" id="r-bpm">–</div></div>
+        <div class="r-item"><div class="r-label">Richtige Tiefe</div><div class="r-val" id="r-dpct">–</div></div>
+        <div class="r-item"><div class="r-label">Kompressionen</div><div class="r-val" id="r-count">–</div></div>
+      </div>
+      <div class="tip-box" id="r-feedback"></div>
+      <div class="btn-row centered">
+        <button class="btn" onclick="Game.showMap()">Level-Auswahl</button>
+        <button class="btn primary" id="r-retry">Wiederholen</button>
+        <button class="btn primary" id="r-next" style="display:none;">Nächstes Level &#8594;</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>

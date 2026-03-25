@@ -1,0 +1,542 @@
+/* ── Reset & Base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:        #ffffff;
+  --bg2:       #f5f5f3;
+  --bg3:       #efefec;
+  --text:      #1a1a18;
+  --text2:     #6b6b67;
+  --text3:     #a0a09c;
+  --border:    rgba(0,0,0,0.12);
+  --border2:   rgba(0,0,0,0.22);
+  --green:     #1D9E75;
+  --green-bg:  #E1F5EE;
+  --green-bd:  #5DCAA5;
+  --amber:     #BA7517;
+  --amber-bg:  #FAEEDA;
+  --red:       #A32D2D;
+  --red-bg:    #FCEBEB;
+  --star:      #EF9F27;
+  --radius:    10px;
+  --radius-lg: 14px;
+  font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:      #1a1a18;
+    --bg2:     #242422;
+    --bg3:     #2e2e2b;
+    --text:    #f0efea;
+    --text2:   #a0a09a;
+    --text3:   #6a6a65;
+    --border:  rgba(255,255,255,0.1);
+    --border2: rgba(255,255,255,0.2);
+    --green-bg:#0a2e21;
+    --green-bd:#1D9E75;
+    --amber-bg:#2a1f06;
+    --red-bg:  #2a0a0a;
+  }
+}
+
+body {
+  background: var(--bg3);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 1rem 4rem;
+  font-family: 'Georgia', serif;
+}
+
+/* ── Layout wrapper ── */
+.screen {
+  display: none;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  animation: fadeIn 0.25s ease;
+}
+.screen.active {
+  display: block;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Card ── */
+.card {
+  background: var(--bg);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+}
+
+/* ── Page header ── */
+.page-header {
+  margin-bottom: 1.5rem;
+}
+.page-header h1 {
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+  color: var(--text);
+}
+.page-header p {
+  font-size: 14px;
+  color: var(--text2);
+  margin-top: 4px;
+  font-family: 'Georgia', serif;
+}
+
+/* ── Progress bar ── */
+.progress-bar-wrap {
+  margin-bottom: 1.25rem;
+}
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text2);
+  margin-bottom: 5px;
+  font-family: 'Georgia', serif;
+}
+.progress-track {
+  height: 5px;
+  background: var(--bg2);
+  border-radius: 3px;
+  overflow: hidden;
+  border: 0.5px solid var(--border);
+}
+.progress-fill {
+  height: 100%;
+  border-radius: 3px;
+  background: var(--green);
+  width: 0%;
+  transition: width 0.5s ease;
+}
+
+/* ── Level grid ── */
+.lvl-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 1.25rem;
+}
+
+.lvl-card {
+  background: var(--bg);
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, transform 0.1s;
+}
+.lvl-card:hover {
+  background: var(--bg2);
+  transform: translateY(-1px);
+}
+.lvl-card.locked {
+  opacity: 0.38;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.lvl-card.done {
+  border-color: var(--green-bd);
+}
+.lvl-num {
+  font-size: 11px;
+  color: var(--text3);
+  margin-bottom: 4px;
+  font-family: 'Georgia', serif;
+}
+.lvl-name {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text);
+  letter-spacing: -0.2px;
+}
+.lvl-desc {
+  font-size: 12px;
+  color: var(--text2);
+  margin-top: 4px;
+  line-height: 1.45;
+  font-family: 'Georgia', serif;
+}
+.lvl-stars {
+  display: flex;
+  gap: 3px;
+  margin-top: 10px;
+}
+.star {
+  width: 12px;
+  height: 12px;
+  background: var(--bg3);
+  border-radius: 2px;
+  border: 0.5px solid var(--border);
+}
+.star.lit {
+  background: var(--star);
+  border-color: var(--star);
+}
+
+/* ── Tip box ── */
+.tip-box {
+  background: var(--bg2);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.55;
+  font-family: 'Georgia', serif;
+  border: 0.5px solid var(--border);
+}
+.tip-box strong {
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* ── Buttons ── */
+.btn-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 1.25rem;
+}
+.btn-row.centered {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: 0.5px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 9px 20px;
+  font-size: 14px;
+  color: var(--text);
+  background: var(--bg);
+  cursor: pointer;
+  transition: background 0.12s, transform 0.1s;
+  font-family: 'Georgia', serif;
+}
+.btn:hover {
+  background: var(--bg2);
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn.primary {
+  border-color: var(--green-bd);
+  color: var(--green);
+  background: var(--green-bg);
+}
+.btn.primary:hover {
+  background: var(--green-bd);
+  color: #ffffff;
+}
+
+/* ── Intro screen ── */
+.card .intro-tag {
+  font-size: 11px;
+  color: var(--text3);
+  margin-bottom: 6px;
+  font-family: 'Georgia', serif;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+.card h2 {
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: -0.4px;
+  color: var(--text);
+  margin-bottom: 10px;
+}
+.intro-desc {
+  font-size: 14px;
+  color: var(--text2);
+  line-height: 1.65;
+  margin-bottom: 1rem;
+  font-family: 'Georgia', serif;
+}
+
+/* ── Game screen ── */
+.level-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 1rem;
+}
+.lh-back {
+  background: none;
+  border: 0.5px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 18px;
+  color: var(--text2);
+  padding: 4px 10px;
+  transition: background 0.12s;
+}
+.lh-back:hover {
+  background: var(--bg2);
+}
+.lh-info {
+  flex: 1;
+}
+.lh-title {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text);
+  letter-spacing: -0.2px;
+}
+.lh-sub {
+  font-size: 12px;
+  color: var(--text2);
+  margin-top: 1px;
+  font-family: 'Georgia', serif;
+}
+.lh-timer {
+  font-size: 26px;
+  font-weight: 400;
+  color: var(--text);
+  letter-spacing: -1px;
+  min-width: 44px;
+  text-align: right;
+}
+.lh-timer.urgent {
+  color: var(--red);
+}
+
+/* ── Stats ── */
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 1rem;
+}
+.stat {
+  background: var(--bg2);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  border: 0.5px solid var(--border);
+}
+.stat-l {
+  font-size: 11px;
+  color: var(--text3);
+  font-family: 'Georgia', serif;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.stat-v {
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--text);
+  margin-top: 2px;
+  letter-spacing: -0.5px;
+  transition: color 0.2s;
+}
+.stat-v.ok   { color: var(--green); }
+.stat-v.warn { color: var(--amber); }
+.stat-v.bad  { color: var(--red); }
+
+/* ── Rhythm dots ── */
+.rhythm-guide {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+  margin-bottom: 0.75rem;
+}
+.beat-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bg3);
+  border: 0.5px solid var(--border);
+  transition: background 0.1s;
+}
+.beat-dot.hit    { background: var(--green); border-color: var(--green); }
+.beat-dot.late   { background: var(--amber); border-color: var(--amber); }
+.beat-dot.missed { background: var(--red);   border-color: var(--red); }
+
+/* ── EKG area ── */
+.beat-area {
+  position: relative;
+  height: 100px;
+  background: var(--bg2);
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+  overflow: hidden;
+  border: 0.5px solid var(--border);
+}
+#ekgc {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+}
+.beat-pulse {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 54px; height: 54px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 0.5px solid var(--border2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: var(--text3);
+  transition: transform 0.1s, border-color 0.15s;
+  font-family: 'Georgia', serif;
+}
+.beat-pulse.flash {
+  transform: translate(-50%, -50%) scale(1.2);
+  border-color: var(--green);
+  color: var(--green);
+}
+
+/* ── Depth bar ── */
+.depth-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 0.75rem;
+}
+.depth-label {
+  font-size: 12px;
+  color: var(--text2);
+  white-space: nowrap;
+  font-family: 'Georgia', serif;
+  min-width: 72px;
+}
+.depth-track {
+  flex: 1;
+  height: 8px;
+  background: var(--bg2);
+  border-radius: 4px;
+  border: 0.5px solid var(--border);
+  overflow: hidden;
+}
+.depth-fill {
+  height: 100%;
+  border-radius: 4px;
+  width: 0%;
+  transition: width 0.08s, background 0.15s;
+  background: var(--red);
+}
+.depth-val {
+  font-size: 13px;
+  font-weight: 400;
+  min-width: 42px;
+  text-align: right;
+  color: var(--text);
+  font-family: 'Georgia', serif;
+}
+
+/* ── Feedback ── */
+.feedback {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 400;
+  min-height: 26px;
+  margin: 0.5rem 0 0.75rem;
+  color: var(--text);
+  transition: color 0.2s;
+  letter-spacing: -0.2px;
+}
+
+/* ── Press button ── */
+.press-btn {
+  display: block;
+  width: 100%;
+  padding: 18px;
+  background: var(--bg);
+  border: 0.5px solid var(--border2);
+  border-radius: var(--radius-lg);
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--text);
+  cursor: pointer;
+  transition: background 0.08s, transform 0.08s;
+  text-align: center;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  letter-spacing: -0.3px;
+  font-family: 'Georgia', serif;
+}
+.press-btn:active,
+.press-btn.down {
+  background: var(--bg2);
+  transform: scale(0.98);
+}
+.press-hint {
+  display: block;
+  font-size: 12px;
+  color: var(--text3);
+  margin-top: 3px;
+}
+
+/* ── Result screen ── */
+.result-card {
+  text-align: center;
+}
+.result-stars {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin: 14px 0;
+}
+.big-star {
+  width: 32px; height: 32px;
+  border-radius: 4px;
+  background: var(--bg3);
+  border: 0.5px solid var(--border);
+  transition: background 0.3s;
+}
+.big-star.lit {
+  background: var(--star);
+  border-color: var(--star);
+}
+.result-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 12px 0;
+  text-align: left;
+}
+.r-item {
+  background: var(--bg2);
+  border-radius: var(--radius);
+  padding: 10px 12px;
+  border: 0.5px solid var(--border);
+}
+.r-label {
+  font-size: 11px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-family: 'Georgia', serif;
+}
+.r-val {
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--text);
+  margin-top: 2px;
+  letter-spacing: -0.5px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 400px) {
+  .lvl-grid {
+    grid-template-columns: 1fr;
+  }
+  .stat-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
